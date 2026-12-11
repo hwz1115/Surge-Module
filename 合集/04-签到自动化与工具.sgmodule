@@ -1,0 +1,108 @@
+#!name=签到自动化与工具
+#!desc=各类签到脚本 + BoxJs环境与备份 + Cookie捕获中心 + GitHub Star时间 + 硅基流动余额 + 台风监测。Cookie_Hub 默认保持关闭，需要时再临时开。
+#!version=1.0.0 (2026-12-10)
+#!author=hwz1115 / ChavyLeung / Curtinp118 / 多个原作者（合并整理）
+
+# ==================== 1. BoxJs 官方 Rewrite ====================
+#! 来源：chavyleung
+
+[General]
+force-http-engine-hosts = %APPEND% boxjs.com, boxjs.net, *.boxjs.com, *.boxjs.net
+
+[Script]
+Rewrite: BoxJs = type=http-request,pattern=^https?:\/\/(.+\.)?boxjs\.(com|net),script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js, requires-body=true, timeout=120
+
+# ==================== 2. 个人 BoxJs 环境与备份中心 ====================
+#! 来源：hwz1115
+
+[Script]
+BoxJs_Backup = type=cron,cronexp="0 10 * * *",script-path=https://raw.githubusercontent.com/dompling/Script/master/gist/backup.js, wake-system=true, timeout=120
+BoxJs_Commit = type=cron,cronexp="10 10 * * *",script-path=https://raw.githubusercontent.com/dompling/Script/master/gist/commit.js, wake-system=true, timeout=120
+BoxJs_Manual_Restore = type=generic,timeout=10,script-path=https://raw.githubusercontent.com/dompling/Script/master/gist/restore.js,script-update-interval=0
+
+[Panel]
+BoxJs_Manual_Restore = title="BoxJs 数据恢复", content="点击此处 🕒 手动恢复云端备份", icon="arrow.clockwise.icloud", script-name=BoxJs_Manual_Restore
+
+# ==================== 3. Cookie 捕获中心（默认关闭！用完即关） ====================
+#! 来源：hwz1115
+#! 警告：此部分默认应保持关闭，只在需要重新抓取 Cookie 时临时开启
+
+[Script]
+# --- 喜马拉雅 ---
+喜马拉雅Cookie = type=http-request,pattern=^https?:\/\/xmc\.ximalaya\.com\/xmlymain-login-web\/login\/,requires-header=1,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/main/JS/Xmlysign.js
+
+# --- WPS签到 ---
+WPS Cookie = type=http-request, pattern=^https:\/\/personal-act\.wps\.cn\/activity-rubik\/activity\/page_info, script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js, requires-body=false
+
+# --- 阿里云 ---
+阿里云 token = type=http-request, pattern=^https:\/\/(auth|aliyundrive)\.alipan\.com\/v2\/account\/token, script-path=https://gist.githubusercontent.com/Sliverkiss/33800a98dcd029ba09f8b6fc6f0f5162/raw/aliyun.js, requires-body=true
+
+# --- 途虎养车 ---
+途虎养车 Cookie = type=http-request,pattern=https:\/\/api\.tuhu\.cn\/User\/(GetMemberSignInInfoAsync|GetRightsList),requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js
+途虎养车# = type=http-request,pattern=https:\/\/api\.tuhu\.cn\/User\/GetInternalCenterInfo,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/Sliverkiss/GoodNight/master/Script/tuhu.js
+
+# --- BiliBili ---
+{{{script_QrCode}}} = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\?,script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js,requires-body=0,timeout=30
+{{{script_APP}}} = type=http-request,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\?,script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js,requires-body=0
+
+# --- 中国移动 ---
+中国移动 Cookie = type=http-request,pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(onekey|randcode)login\/autoLogin,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/cmcc.js
+中国移动 Cookie 2 = type=http-request,pattern=^https:\/\/clientaccess\.10086\.cn\/biz-orange\/BN\/scoreQueryService\/getScoreQuery,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/cmcc.js
+中国移动 Cookie 3 = type=http-request,pattern=^https:\/\/h5\.bj\.10086\.cn\/ActSignIn2023\/doPrize,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/cmcc.js
+
+# ==================== 4. 各类签到脚本 ====================
+
+[Script]
+# ikuuu机场签到
+ikuuu-checkin = type=cron,cronexp="30 12 * * *",wake-system=1,timeout=60,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/Ikuuu_checkin.js
+ikuuu-grab-cookie = type=http-request,pattern=^https?:\/\/[a-zA-Z0-9.-]*ikuuu\.[a-z]+\/user(\?.*)?$,requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/Ikuuu_grab_cookie.js
+
+# 69云签到
+69云签到 = type=cron,cronexp="15 17 * * *",wake-system=1,timeout=60,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/main/JS/yun69_checkin.js
+
+# Bilibili签到
+B站每日任务 = type=cron,cronexp=40 10 * * *,script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js,wake-system=1,timeout=60
+{{{bigPoint}}} = type=cron,cronexp=43 10 * * *,script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js,wake-system=1,timeout=60
+
+# GLaDOS 自动签到
+GLaDOS 抓包 = type=http-request, pattern=^https://glados\.network/console/account$, requires-body=0, script-path=https://raw.githubusercontent.com/curtinp118/Scripthub/main/scripts/glados/glados.js, timeout=10
+GLaDOS 抓包2 = type=http-request, pattern=^https://railgun\.info/console/account$, requires-body=0, script-path=https://raw.githubusercontent.com/curtinp118/Scripthub/main/scripts/glados/glados.js, timeout=10
+GLaDOS 抓包3 = type=http-request, pattern=^https://glados\.vip/console/account$, requires-body=0, script-path=https://raw.githubusercontent.com/curtinp118/Scripthub/main/scripts/glados/glados.js, timeout=10
+GLaDOS 抓包4 = type=http-request, pattern=^https://glados\.one/console/account$, requires-body=0, script-path=https://raw.githubusercontent.com/curtinp118/Scripthub/main/scripts/glados/glados.js, timeout=10
+GLaDOS 抓包5 = type=http-request, pattern=^https://glados\.space/console/account$, requires-body=0, script-path=https://raw.githubusercontent.com/curtinp118/Scripthub/main/scripts/glados/glados.js, timeout=10
+GLaDOS 签到 = type=cron, cronexp="10 7 * * *", script-path=https://raw.githubusercontent.com/curtinp118/Scripthub/main/scripts/glados/glados.js, timeout=120
+
+# WeTalk 签到+视频奖励
+WeTalk-Capture = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/queryBalanceAndBonus, script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/WeTalk.js, requires-body=false, max-size=0, timeout=30
+WeTalk-Task-Morning = type=cron, cronexp=20 8 * * *, script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/WeTalk.js, timeout=120, wake-system=1
+WeTalk-Task-Evening = type=cron, cronexp=20 20 * * *, script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/WeTalk.js, timeout=120, wake-system=1
+
+# 喜马拉雅签到
+喜马拉雅签到 = type=cron, cronexp="35 11 * * *", script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/Xmlysign.js, wake-system=true, timeout=60
+
+# 途虎养车签到
+途虎养车签到 = type=cron, cronexp="17 11 * * *", script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js, wake-system=true, timeout=60
+
+# WPS签到
+WPS签到 = type=cron, cronexp="20 10 * * *", script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js, wake-system=true, timeout=180
+
+# 阿里云盘签到
+阿里云签到 = type=cron, cronexp="0 8,12,17 * * *", script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/aliyun.js, wake-system=true, timeout=120
+
+# 硅基流动余额监控
+#!arguments=threshold:10
+硅基流动_登录态捕获 = type=http-request,pattern=^https:\/\/[^\/]+\.siliconflow\.(cn|com)\/walletd-server\/api\/v1\/subject\/,requires-body=0,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/sf_balance.js,timeout=10
+硅基流动_余额定时查询 = type=cron,cronexp="30 8,18 * * *",wake-system=1,timeout=20,script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/refs/heads/main/JS/sf_balance.js,argument=threshold={{{threshold}}}
+
+# 台风实时监测
+台风监测 = type=cron, cronexp="0 9,11,15,19 * * *", script-path=https://raw.githubusercontent.com/hwz1115/Surge-Module/main/JS/teifen.js, timeout=30, tag=🌀台风监测
+
+# ==================== 5. GitHub Star Push Time ====================
+#! 来源：瀬戸 明日葉 / TomCatXue / hwz1115 移植
+
+[Body Rewrite]
+http-request-jq ^https?://api\.github\.com/graphql(?:\?.*)?$ 'def suffix_re: " · (刚刚|[0-9]+分钟前|[0-9]+小时前|[0-9]+天前|[0-9]{4}-[0-9]{2}-[0-9]{2})$"; if ((.variables.name? // null) != null) and ((.variables.name | type) == "string") and (.variables.name | test(suffix_re)) then .variables.name |= sub(suffix_re; "") elif ((.operationName == "StarredRepositoriesForUser") or ((.query | type) == "string" and (.query | contains("RepositoryListItemFragment")))) and (.query | type) == "string" and ((.query | contains("pushedAt")) | not) then .query |= sub("fragment RepositoryListItemFragment on Repository \\{"; "fragment RepositoryListItemFragment on Repository { pushedAt updatedAt") else . end'
+http-response-jq ^https?://api\.github\.com/graphql(?:\?.*)?$ 'def push_label($value): (($value | fromdateiso8601) as $t | (now | floor) as $n | ([$n - $t, 0] | max) as $d | if $d < 60 then "刚刚" elif $d < 3600 then ((($d / 60) | floor | tostring) + "分钟前") elif $d < 86400 then ((($d / 3600) | floor | tostring) + "小时前") elif $d < 2592000 then ((($d / 86400) | floor | tostring) + "天前") else ($t | strftime("%Y-%m-%d")) end); if (.data.user.starredRepositories.nodes | type) != "array" then . else .data.user.starredRepositories.nodes |= map(if (.pushedAt // .updatedAt | type) != "string" or (.primaryLanguage | type) != "object" or (.primaryLanguage.name | type) != "string" or (.primaryLanguage.name | test(" · (刚刚|[0-9]+分钟前|[0-9]+小时前|[0-9]+天前|[0-9]{4}-[0-9]{2}-[0-9]{2})$")) then . else (.pushedAt // .updatedAt) as $raw | (try push_label($raw) catch null) as $label | if $label == null then . else .primaryLanguage.name = (.primaryLanguage.name + " · " + $label) end end) end'
+
+[MITM]
+hostname = %APPEND% boxjs.com, boxjs.net, *.boxjs.com, *.boxjs.net, xmc.ximalaya.com, adse.ximalaya.com, adse.wsa.ximalaya.com, personal-act.wps.cn, auth.alipan.com, auth.aliyundrive.com, api.tuhu.cn, app.bilibili.com, m.bilibili.com, api.bilibili.com, passport.bilibili.com, api.live.bilibili.com, api.vc.bilibili.com, show.bilibili.com, client.app.coc.10086.cn, clientaccess.10086.cn, h5.bj.10086.cn, wap.js.10086.cn, ikuuu.win, ikuuu.fyi, ikuuu.co, ikuuu.foo, ikuuu.bar, ikuuu.top, glados.network, railgun.info, glados.vip, glados.one, glados.space, api.wetalkapp.com, *.siliconflow.cn, *.siliconflow.com, api.github.com

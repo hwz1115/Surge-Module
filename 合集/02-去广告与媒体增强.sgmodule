@@ -1,0 +1,158 @@
+#!name=去广告与媒体增强
+#!desc=红果短剧去广告 + YouTube Enhance + 网易云SVIP + 蛋蛋不语VIP。建议放在「基础网络与依赖」之后。
+#!version=1.0.0 (2026-12-10)
+#!author=Laincat / Maasea / 暗夜 / mickeu 等（合并整理）
+
+# ==================== 1. 红果短剧・红果漫剧去广告 ====================
+#! 来源：hwz1115 HongGuo（Laincat 整理）
+#! 注意：本模块全部为普通规则阶段，建议放在 Advertising 类模块之后
+
+[Rule]
+# ── 必要例外：正片 CDN 与漫剧图片，必须在任何 REJECT 之前 ────────────────────
+DOMAIN-SUFFIX,fqnovelvod.com,DIRECT
+DOMAIN-WILDCARD,v*-reading-video*.qznovelvod.com,DIRECT
+DOMAIN-WILDCARD,v*-reading-videocdn*.qznovelvod.com,DIRECT
+DOMAIN,n98-v-readingvideo.qznovelvod.com,DIRECT
+DOMAIN-WILDCARD,*-fq-tts.fqnovelvod.com,DIRECT
+DOMAIN-WILDCARD,p*-novel*.byteimg.com,DIRECT
+DOMAIN,p3-ad-sign.byteimg.com,DIRECT
+DOMAIN,p3-tt.byteimg.com,DIRECT
+DOMAIN-WILDCARD,api*-normal.fqnovel.com,DIRECT
+DOMAIN-WILDCARD,api*-normal-lq.fqnovel.com,DIRECT
+DOMAIN-WILDCARD,frontier*-toutiao-lq.fqnovel.com,DIRECT
+DOMAIN-WILDCARD,lf*-reading.fqnovelstatic.com,DIRECT
+
+# ── 穿山甲广告请求与素材 ────────────────────────────────────────────────────
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-WILDCARD,api-access.pangolin-sdk-toutiao*.com,REJECT
+DOMAIN-WILDCARD,log-api.pangolin-sdk-toutiao*.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,p3-ad-sign.byteimg.com,REJECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+
+# ── 埋点 / 上报 ──────────────────────────────────────────────────────────────
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,i.snssdk.com,REJECT
+DOMAIN,i-lq.snssdk.com,REJECT
+DOMAIN,is.snssdk.com,REJECT
+DOMAIN,is-lq.snssdk.com,REJECT
+DOMAIN-WILDCARD,mon*-misc-lq.fqnovel.com,REJECT
+DOMAIN-WILDCARD,mon*-misc.fqnovel.com,REJECT
+DOMAIN-WILDCARD,rtlog*-applog-lq.fqnovel.com,REJECT
+
+# ── 红果 / 番茄系广告投放接口 ────────────────────────────────────────────────
+DOMAIN-WILDCARD,ads*-normal.zijieapi.com,REJECT
+DOMAIN-WILDCARD,ads*-normal-*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,ads*-normal-lq.zijieapi.com,REJECT
+DOMAIN-WILDCARD,p*-ad-sign.byteimg.com,REJECT
+DOMAIN-WILDCARD,p*-developer-sign.bytemaimg.com,REJECT
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lq.zijieapi.com,REJECT
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,ad.toutiao.com,REJECT
+DOMAIN-WILDCARD,ecom*-normal-lq.ecombdapi.com,REJECT
+DOMAIN-WILDCARD,ec*-core-lq.ecombdapi.com,REJECT
+DOMAIN-WILDCARD,isaas*-normal-lq.ecombdapi.com,REJECT
+
+# ── 播放前 / 剧集间广告视频 ──────────────────────────────────────────────────
+DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-bd-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-se-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v5-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v6-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v9-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v11-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v13-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v26-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v96-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v5-bd-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,qznovelvod.com,DIRECT
+
+# ── 广告弹窗、小游戏与广告落地页 ────────────────────────────────────────────
+DOMAIN-SUFFIX,praisewindow.ugsdk.cn,REJECT
+DOMAIN,praisewindow-sinfonlinea.ugsdk.cn,REJECT
+DOMAIN,zlink.ugsdk.cn,REJECT
+DOMAIN-WILDCARD,minigame*-normal.zijieapi.com,REJECT
+DOMAIN-WILDCARD,minigame*-normal-*.zijieapi.com,REJECT
+DOMAIN-SUFFIX,chengzijianzhan.com,REJECT
+DOMAIN,minigame3-normal-hl.zijieapi.com,REJECT
+DOMAIN,minigame3-normal-lf.zijieapi.com,REJECT
+DOMAIN,minigame3-normal-lq.zijieapi.com,REJECT
+DOMAIN,minigame5-normal-hl.zijieapi.com,REJECT
+DOMAIN,minigame5-normal-lf.zijieapi.com,REJECT
+DOMAIN,minigame5-normal-lq.zijieapi.com,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+
+# ==================== 2. YouTube (Music) Enhance ====================
+#! 来源：Maasea
+#!arguments=屏蔽上传按钮:true,屏蔽选段按钮:true,屏蔽Shorts按钮:false,字幕翻译语言:off,启用调试模式:false
+#!arguments-desc=- 屏蔽参数：[true, false] \n- 翻译参数：[语言代码, off] \n\n1. 语言代码遵循 Google Translate Languages Codes, 当填入 off 时关闭翻译\n2. 开启调试模式用于输出更多日志
+
+[Script]
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"captionLang":"{{{字幕翻译语言}}}","blockUpload":{{{屏蔽上传按钮}}},"blockImmersive":{{{屏蔽选段按钮}}},"blockShorts":{{{屏蔽Shorts按钮}}},"debug":{{{启用调试模式}}}}"
+youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js,argument="{"captionLang":"{{{字幕翻译语言}}}"}"
+youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+
+# ==================== 3. 网易云 SVIP ====================
+#! 来源：son.zhiaon.top / 暗夜
+
+[Rule]
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadmusicmatvideo.music.126.net,REJECT
+DOMAIN,ipv4.music.163.com,REJECT
+DOMAIN,ipv6.music.163.com,REJECT
+
+[URL Rewrite]
+^https?://interface.*\.music\.163\.com/eapi/ad/get - reject
+^https?://interface.*\.music\.163\.com/eapi/ad/config/get - reject
+^https?://interface.*\.music\.163\.com/eapi/ad/iyunIds - reject
+^https?://interface.*\.music\.163\.com/eapi/ad/prefetch/select - reject
+^https?://interface.*\.music\.163\.com/eapi/ad/loading/current - reject
+
+[Map Local]
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:delivery\/(batch-)?deliver|moment\/tab\/info\/|side-bar\/mini-program\/music-service\/account|yunbei\/account\/entrance\/) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:community\/friends\/fans-group\/artist\/group\/|mine\/applet\/redpoint|music\/songshare\/text\/recommend\/|resniche\/position\/play\/new\/|resniche\/tspopup\/show|resource\/comments?\/musiciansaid\/|user\/sub\/artist) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:ios\/version|mlivestream\/entrance\/playpage\/|link\/position\/show\/strategy|link\/scene\/show\/resource|v1\/content\/exposure\/comment\/banner\/) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/w?eapi\/(?:activity\/bonus\/playpage\/time\/query|resource-exposure\/|search\/(?:chart\/|rcmd\/keyword\/|specialkeyword\/)) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/interface\d\.music\.163\.com\/eapi\/my\/podcast\/tab\/recommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface\d?\.music\.163\.com\/e?api\/(ocpc\/)?ad\/ data-type=text data="" header="Content-Type:text/plain"
+^https?:\/\/interface\d?\.music\.163.com\/w?e?api\/search\/default data-type=text data="" header="Content-Type:text/plain"
+
+[Script]
+皮肤 = type=http-request, pattern=^https?:\/\/interface\d?\.music\.163\.com\/eapi\/playermode\/, script-path=https://he2o.vercel.app/Resource/-Rewrite/anyehttp/wyy-s.js, timeout=60
+歌曲、听书 = type=http-request, pattern=^https?:\/\/interface\d?\.music\.163\.com\/eapi\/search\/(?:complex\/page|complex\/rec\/song\/get|song\/list\/page), script-path=https://he2o.vercel.app/Resource/-Rewrite/anyehttp/wyy-s.js, timeout=60
+歌曲、听书 = type=http-request, pattern=^https?:\/\/interface\d?\.music\.163\.com\/eapi\/v3\/song\/detail, script-path=https://he2o.vercel.app/Resource/-Rewrite/anyehttp/wyy-s.js, timeout=60
+歌曲、听书 = type=http-request, pattern=^https?:\/\/interface\d?\.music\.163\.com\/eapi\/song\/(?:chorus|enhance\/|play\/|type\/detail\/get), script-path=https://he2o.vercel.app/Resource/-Rewrite/anyehttp/wyy-s.js, timeout=60
+歌曲、听书 = type=http-request, pattern=^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:v1\/artist\/top\/song|v3\/discovery\/recommend\/songs), script-path=https://he2o.vercel.app/Resource/-Rewrite/anyehttp/wyy-s.js, timeout=60
+等级 = type=http-request, pattern=^https?:\/\/interface\d?\.music\.163\.com\/eapi\/vipnewcenter\/app\/resource\/newaccountpage, script-path=https://he2o.vercel.app/Resource/-Rewrite/anyehttp/wyy-s.js, timeout=60
+首页歌单 = type=http-request, pattern=^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/(homepage\/|v6\/)?playlist\/(?!(?:delete|subscribe|unsubscribe)), script-path=https://he2o.vercel.app/Resource/-Rewrite/anyehttp/wyy-s.js, timeout=60
+音质 = type=http-request, pattern=^https?:\/\/interface\d?\.music\.163\.com\/eapi\/vipauth\/app\/auth\/(soundquality\/)?query, script-path=https://he2o.vercel.app/Resource/-Rewrite/anyehttp/wyy-s.js, timeout=60
+
+# ==================== 4. 蛋蛋不语VIP解锁 ====================
+#! 来源：mickeu
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/mickeu/surge/main/Rulesets/DanDan.list,DIRECT,no-resolve
+
+[Script]
+蛋蛋不语VIP解锁-IP = type=http-response,pattern=^https?:\/\/38\.76\.202\.248:8000\/.*profiles.*,script-path=https://raw.githubusercontent.com/mickeu/surge/main/Scripts/DanDan/dandanvip_unlock.js?v=3,requires-body=1,max-size=1048576,binary-body-mode=0,timeout=10
+蛋蛋不语VIP解锁-域名 = type=http-response,pattern=^https?:\/\/[a-z0-9.-]*(danboxingqiu\.cn|opengl\.top)\/.*profiles.*,script-path=https://raw.githubusercontent.com/mickeu/surge/main/Scripts/DanDan/dandanvip_unlock.js?v=3,requires-body=1,max-size=1048576,binary-body-mode=0,timeout=10
+
+[MITM]
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com, interface*.music.163.com, 38.76.202.248:8000, supabase.opengl.top, opengl.top, *.opengl.top, sb.danboxingqiu.cn, danboxingqiu.cn, *.danboxingqiu.cn
