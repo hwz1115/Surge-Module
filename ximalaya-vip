@@ -1,0 +1,23 @@
+#!name=喜马拉雅+会员解锁
+#!desc=解锁会员/大师课/音质音效/下载/皮肤 + 去广告
+#!author=WeiGiegie
+#!homepage=https://t.me/GieGie777
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Ximalaya.png
+
+[Script]
+# 喜马拉雅会员解锁
+ximalaya = type=http-response, pattern=^https?:\/\/.+((ximalaya)|(xmcdn)).+(mobile-user\/v2\/homePage|product\/detail\/v1|v1\/album\/track\/ts|mobile-playpage\/track\/v4\/baseInfo\/ts|mobile-playpage\/playpage\/tabs\/v2|mobile-playpage\/playpage\/track\/qualityAndEffect|mobile\/download\/v2\/track|mobile-user-grade\/decoratorV2\/decorationDetails\/page|mobile-album\/album\/plant\/grass), script-path=https://raw.githubusercontent.com/WeiGiegie/666/main/ximalaya.js, requires-body=true, max-size=0, timeout=15
+
+# 去广告
+ximalaya-ad1 = type=http-request, pattern=^https?://passport\.ximalaya\.com/friendship-mobile/v1/findFriendsBanner/show/, script-path=reject
+ximalaya-ad2 = type=http-request, pattern=^https?://xdcs-collector\.ximalaya\.com/api/v1/realtime, script-path=reject
+ximalaya-ad3 = type=http-request, pattern=^https?://adse\.wsa\.ximalaya\.com, script-path=reject
+ximalaya-ad4 = type=http-request, pattern=^https?://adse\.ximalaya\.com, script-path=reject
+ximalaya-ad5 = type=http-request, pattern=^https?://ad\.ximalaya\.com, script-path=reject
+ximalaya-ad6 = type=http-request, pattern=^https?://ulogs\.umeng\.com\/unify_logs, script-path=reject
+ximalaya-ad7 = type=http-response, pattern=^https?://.+ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/, script-path=reject-200
+ximalaya-ad8 = type=http-response, pattern=^https?://.+ximalaya\.com/product/promotion/v1/album/price, script-path=reject-200
+ximalaya-ad9 = type=http-request, pattern=^https?://mobile\.ximalaya\.com/business-sale-promotion-guide-mobile-web/popup/info/, script-path=reject
+
+[MITM]
+hostname = %APPEND% *.ximalaya.com, *.xmcdn.com, mobwsa.ximalaya.com, mobile.ximalaya.com, apisg.himalaya.com, adse.ximalaya.com
