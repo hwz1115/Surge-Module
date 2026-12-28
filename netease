@@ -1,0 +1,10 @@
+#!name=网易云签到
+#!desc=版本 v1.0 | 每天 9、13、17、21、23 点的第 5 分钟运行
+#!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/netease.png
+
+[Script]
+网易云签到 = type=cron,cronexp="5 9,13,17,21,23 * * *",timeout=180,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js
+网易云 Cookie = type=http-request,pattern=^https:\/\/interface3\.music\.163\.com\/x?eapi\/new\/yunbei\/task\/list\/all,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js
+
+[MITM]
+hostname = %APPEND% interface3.music.163.com
