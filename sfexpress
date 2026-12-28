@@ -1,0 +1,10 @@
+#!name=顺丰速运签到
+#!desc=版本 v1.0 | 每天 8:45 自动签到
+#!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sfexpress.png
+
+[Script]
+顺丰速运签到 = type=cron,cronexp="45 8 * * *",timeout=60,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js
+顺丰速运 Cookie = type=http-request,pattern=^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js
+
+[MITM]
+hostname = %APPEND% ccsp-egmas.sf-express.com
