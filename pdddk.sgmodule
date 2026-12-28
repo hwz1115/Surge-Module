@@ -1,5 +1,6 @@
 #!name=拼多多打卡（自动获取 CK）
 #!version=1.0.2
+#!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/pinduoduo.p
 #!desc=Surge 版：打开拼多多百亿补贴会员打卡页自动获取 CK，每日 08:18 自动打卡。需开启 MitM、Rewrite、Scripting。
 #!author=TG@ZenMoFiShi
 
